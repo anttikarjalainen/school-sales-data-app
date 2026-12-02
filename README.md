@@ -56,10 +56,6 @@ The application serializes local edits and sync passes. Last-write-wins is inten
 
 The test suite checks the imported CSV row count, the exact 1/3 partition, and conflict ordering without requiring a running MongoDB server.
 
-## Share the work
-
-The transaction CSV is not included in this repository. To run the app, place `Sales_transactions_2022_2025.csv` and `sales_data_dictionary (4).csv` in the project folder; the app imports them at startup. For peer review, link the recorded walkthrough here or submit it alongside the repository link.
-
 ## Acknowledgment
 
 This project was created with help from GitHub Copilot.
