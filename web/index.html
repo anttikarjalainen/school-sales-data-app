@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales data lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <div>
+      <p class="eyebrow">DATABASE SYSTEMS · DEMO</p>
+      <h1>Sales data lab</h1>
+    </div>
+    <div class="topbar-status"><span class="live-dot"></span><span id="connection-label">Checking databases…</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">SEARCH · EDIT · REPLICATE</p>
+        <h2>One dataset. Two database models.</h2>
+        <p class="intro-copy">Explore the teacher-provided sales transactions stored across SQLite and MongoDB. Edit a record and watch the replication protocol synchronize it.</p>
+      </div>
+      <div class="protocol-card">
+        <span class="protocol-icon" aria-hidden="true">↔</span>
+        <div><strong>Bidirectional sync</strong><span id="replication-description">Automatic · last write wins</span></div>
+        <button id="replication-toggle" class="protocol-toggle" type="button" aria-pressed="true">Pause sync</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Database record counts">
+      <article class="stat-card"><span class="stat-label"><span class="db-dot sql"></span>SQLite records</span><strong id="sqlite-count">—</strong><span class="stat-foot">Relational · SQL</span></article>
+      <article class="stat-card"><span class="stat-label"><span class="db-dot mongo"></span>MongoDB records</span><strong id="mongodb-count">—</strong><span class="stat-foot">Document · NoSQL</span></article>
+      <article class="stat-card highlight-stat"><span class="stat-label">Current record split</span><strong id="storage-split" class="stat-word">— · — · —</strong><span class="stat-foot">SQLite-only · MongoDB-only · shared</span></article>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div>
+          <h2>Records</h2>
+          <p class="section-copy">Search records by database membership, including exclusive and shared records.</p>
+        </div>
+        <div class="filters">
+          <label class="filter-label" for="scope">Show:</label>
+          <select id="scope">
+            <option value="all">All records</option>
+            <optgroup label="Records stored in">
+              <option value="sqlite">SQLite (including shared)</option>
+              <option value="mongodb">MongoDB (including shared)</option>
+            </optgroup>
+            <optgroup label="Records stored exclusively">
+              <option value="sqlite_only">SQLite only (not shared)</option>
+              <option value="mongodb_only">MongoDB only (not shared)</option>
+            </optgroup>
+            <option value="both">Shared (in both databases)</option>
+          </select>
+          <label class="searchbox">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search sales records…" autocomplete="off">
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Transaction</th><th>Customer</th><th>Product</th><th>Order date</th><th>Sales</th><th>Stored in</th><th></th></tr>
+          </thead>
+          <tbody id="records-body"><tr><td colspan="7" class="empty-state">Loading records…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="result-count" aria-live="polite">—</span>
+        <nav class="pagination-controls" aria-label="Search result pages">
+          <button id="previous-page" type="button" disabled>Previous</button>
+          <span id="page-status" aria-live="polite">Page 1</span>
+          <button id="next-page" type="button" disabled>Next</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="replication-section">
+      <div class="replication-heading">
+        <div><p class="eyebrow">AUTOMATIC REPLICATION</p><h2>Recent sync activity</h2></div>
+        <span id="sync-badge" class="sync-badge"><span class="live-dot"></span><span id="sync-badge-label">Active · checks every second</span></span>
+      </div>
+      <div id="sync-events" class="sync-events"><p class="empty-state">No edits synced yet. Edit any record to see replication in action.</p></div>
+      <p id="sync-explanation" class="sync-explanation">The 18,045 CSV rows are split evenly: 6,015 SQL-only, 6,015 NoSQL-only, and 6,015 shared. Pause replication to keep edits in one database, then resume to copy pending edits.</p>
+    </section>
+
+    <footer><span>Teacher-provided transaction data · Sales_transactions_2022_2025.csv</span><span>SQLite + MongoDB</span></footer>
+  </main>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">RECORD EDITOR</p><h2>Edit sales record</h2><p id="edit-transaction" class="section-copy"></p></div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <label id="source-label" class="source-label" for="edit-source">Simulate edit originating in</label>
+      <select id="edit-source">
+        <option value="sqlite">SQLite (SQL)</option>
+        <option value="mongodb">MongoDB (NoSQL)</option>
+      </select>
+      <div id="edit-fields" class="edit-fields"></div>
+      <p id="form-note" class="form-note">Choose a source to demonstrate replication in either direction.</p>
+      <div id="edit-error" class="error-message" role="alert"></div>
+      <div class="dialog-actions"><button id="cancel-edit" class="button secondary" type="button">Cancel</button><button id="save-edit" class="button primary" type="submit">Save &amp; sync</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
